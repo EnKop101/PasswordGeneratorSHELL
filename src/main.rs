@@ -1,5 +1,5 @@
 
-use rand::Rng;
+use rand::{Rng, RngExt};
 use std::io;
 
 const UPPERCASE: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -22,7 +22,7 @@ fn main() {
         include_lower = true;
     } 
 
-
+    generate_password(lenght, include_upper, include_lower, include_symbols, include_numbers);
 }
 
 fn generate_password(
@@ -39,13 +39,13 @@ fn generate_password(
     if include_symbols { charset.extend(SYMBOLS.chars()); }
     if include_numbers { charset.extend(NUMBERS.chars()); }
 
-        if include_lower && include_upper {
-
-    }
-
+    let mut rng = rand::rng();
     let mut password: String = String::new();
-    let 
-    for (_ in 0..=length) {
-        println("Hello");
+
+    for _ in 0..length {
+        let index = rng.random_range(0..charset.len());
+        let character = charset[index];
+
+        password.push(character);
     }
 }
